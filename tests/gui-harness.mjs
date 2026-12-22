@@ -433,3 +433,10 @@ walk(slotTree, (n) => {
 assert.ok(slotText.includes("Fleet:"), "sidebar text mentions Fleet: " + slotText)
 
 console.log("PASS gui-harness: panel, composer file drop, launch, lane reorder/group drop, model drop, lane file drop, settings, commands, sidebar")
+// Stop the plugin's timers so the Node process exits.
+try {
+  ctx.Disposing.Fire("quit")
+} catch {
+  /* ignore */
+}
+process.exit(0)
