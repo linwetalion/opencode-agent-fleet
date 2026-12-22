@@ -4,7 +4,14 @@
   "description": "OpenCode plugin: launch and manage parallel agents on any connected model (server, TUI and Desktop UI).",
   "type": "module",
   "license": "MIT",
-  "keywords": ["opencode", "opencode-plugin", "agents", "parallel", "fleet", "multi-agent"],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "agents",
+    "parallel",
+    "fleet",
+    "multi-agent"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./tui": "./src/tui.tsx",
@@ -12,12 +19,21 @@
     "./gui-experimental": "./gui/plugin.toml",
     "./package.json": "./package.json"
   },
-  "bin": { "opencode-fleet": "./bin/opencode-fleet.mjs" },
-  "files": ["src", "gui", "bin", "README.md", "LICENSE"],
+  "bin": {
+    "opencode-fleet": "./bin/opencode-fleet.mjs"
+  },
+  "files": [
+    "src",
+    "gui",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --jsx react-jsx --jsxImportSource @opentui/solid --strict --skipLibCheck --types bun src/index.ts src/tui.tsx src/engine.ts src/util.ts src/rpc.ts",
     "test": "node --test tests/unit.test.mjs",
-    "test:gui": "node tests/gui-harness.mjs"
+    "test:gui": "node tests/gui-harness.mjs",
+    "test:integration": "node tests/integration.mjs"
   },
   "devDependencies": {
     "@opencode/plugin": "2.6.7",
@@ -27,5 +43,13 @@
     "@types/bun": "1.4.3",
     "solid-js": "1.9.17",
     "typescript": "5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/linwetalion/opencode-agent-fleet.git"
+  },
+  "homepage": "https://github.com/linwetalion/opencode-agent-fleet#readme",
+  "bugs": {
+    "url": "https://github.com/linwetalion/opencode-agent-fleet/issues"
   }
 }
