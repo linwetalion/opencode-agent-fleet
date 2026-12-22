@@ -99,7 +99,7 @@ export default plugin.defineWindow((ctx) => {
   const filterEditor = ctx.CreateEditor("")
   const groupEditor = ctx.CreateEditor("")
 
-  const prefsStore = Store.Value("prefs", { model: "", count: 2, group: "Default" })
+  const prefsStore = Store.Value("fleet-ui", { model: "", count: 2, group: "Default" })
 
   let fleet = { lanes: [], groups: [], stats: {}, settings: {} }
   let catalog = { models: [], agents: [], defaultModel: "", defaultAgent: "" }
