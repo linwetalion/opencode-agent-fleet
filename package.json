@@ -1,0 +1,31 @@
+{
+  "name": "opencode-agent-fleet",
+  "version": "0.1.0",
+  "description": "OpenCode plugin: launch and manage parallel agents on any connected model (server, TUI and Desktop UI).",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["opencode", "opencode-plugin", "agents", "parallel", "fleet", "multi-agent"],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tui": "./src/tui.tsx",
+    "./rpc": "./src/rpc.ts",
+    "./gui-experimental": "./gui/plugin.toml",
+    "./package.json": "./package.json"
+  },
+  "bin": { "opencode-fleet": "./bin/opencode-fleet.mjs" },
+  "files": ["src", "gui", "bin", "README.md", "LICENSE"],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/unit.test.mjs",
+    "test:gui": "node tests/gui-harness.mjs"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.6.7",
+    "@opencode/theme": "2.6.7",
+    "@opentui/core": "0.9.18",
+    "@opentui/solid": "0.9.18",
+    "@types/bun": "1.4.3",
+    "solid-js": "1.9.17",
+    "typescript": "5.9.3"
+  }
+}
