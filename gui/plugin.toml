@@ -1,0 +1,12 @@
+# OpenCode Desktop GUI part of Agent Fleet (contract 1.22+).
+id = "opencode-agent-fleet"
+name = "Agent Fleet"
+version = "0.1.0"
+contract = "1.22"
+description = "Launch and manage parallel agents on any connected model"
+license = "MIT"
+capabilities = ["server-rpc"]
+entry = "init.ts"
+
+[[stores]]
+name = "fleet-ui"
