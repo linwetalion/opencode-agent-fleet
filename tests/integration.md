@@ -11,10 +11,10 @@ so launch / wait / send / retry / stop / clear are exercised against real OpenCo
 Terminal A — mock model provider (OpenAI-compatible SSE, ~150 ms per chunk):
 
 ```sh
-node _scratch/mock-llm.mjs 4999 150
+node tests/mock-llm.mjs 4999 150
 ```
 
-(`_scratch/mock-llm.mjs` is the small mock from development; any OpenAI-compatible mock works.)
+(`tests/mock-llm.mjs` is a tiny OpenAI-compatible mock server; any other mock works too.)
 
 Terminal B — an isolated OpenCode server with the plugin loaded from this checkout:
 
@@ -46,7 +46,7 @@ node tests/killswitch-integration.mjs
 node tests/killswitch-integration.mjs "C:\path\to\opencode.exe"
 ```
 
-Verified: 13/13 PASS on OpenCode 2.2.5.
+Verified: 13/13 PASS on OpenCode 2.2.5 and 13/13 PASS on OpenCode 2.6.6.
 
 ## 3. Quick local checks
 
